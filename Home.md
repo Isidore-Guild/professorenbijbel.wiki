@@ -38,4 +38,18 @@ find . -type f -name "*.xhtml" -exec perl -p00i -e 's/<\/verse> \n<td colspan="1
 find . -type f -name "*.xhtml" -exec perl -pi -e 's/<td colspan="1">/<verse osisID="(BESTANDSNAAM).1.">/g' {} +
 find . -type f -name "*.xhtml" -exec perl -pi -e 's/<verse osisID="\(BESTANDSNAAM\).[0-9]+.">([A-z, .:0-9?!;()-]|(<span class="[a-z]+">|<\/span>))+<\/td>//g' {} +
 find . -type f -name "*.xhtml" -exec perl -p00i -e 's/Hoofdstuk ([A-Z]+).<\/span><\/div>\n<div class="onderkop" id="toc-anchor[0-9]+"><span class="cursief">([A-z0-9 .,()óäéèöüë-]+)<\/span><\/div>/<title>Hoofdstuk \1.<\/title><p>\2<\/p>/g' {} +
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/<div class="kop" id="toc-anchor[0-9]+"><span class="cursief">Caput [A-Z]+.//g' {} +
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/Hebraice [A-z ]+.<\/div>//g' {} +
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/<div class="deel" id="toc-anchor[0-9]+">[A-z e]+//g' {} +
+find . -type f -name "*.xhtml" -exec sed -i'' -e 's/<head><title\/>//g' {} +
+find . -type f -name "*.xhtml" -exec sed -i'' -e 's/<\/head>//g' {} +
+```
+then as one block:
+```
+find . -type f |
+while IFS= read -r file
+do
+awk '{gsub(/BESTANDSNAAM/,FILENAME)} 1' "$file" > "${file}.$$" &&
+    mv "${file}.$$" "$file"
+done
 ```
