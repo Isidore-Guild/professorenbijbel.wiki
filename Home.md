@@ -34,4 +34,7 @@ find . -type f -name "*.xhtml" -exec perl -pi -e 's/<td colspan="1">([0-9]+.)/<v
 find . -type f -name "*.xhtml" -exec sed -i'' -e 's/<\/td><\/tr>/<\/verse>/g' {} +
 find . -type f -name "*.xhtml" -exec perl -pi -e 's/<tr valign="top"><td colspan="1">[A-z ,.:]+(<span class="cursief">[A-z ,.:0-9]+<\/span>)*<\/td>//g' {} +
 find . -type f -name "*.xhtml" -exec perl -pi -e 's/<verse /\n<verse /g' {} +
+find . -type f -name "*.xhtml" -exec perl -p00i -e 's/<\/verse> \n<td colspan="1">/ /g' {} +
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/<td colspan="1">/<verse osisID="(BESTANDSNAAM).1.">/g' {} +
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/<verse osisID="\(BESTANDSNAAM\).[0-9]+.">([A-z, .:0-9?!;-]|(<span class="[a-z]+">|<\/span>))+<\/td>//g' {} +
 ```
