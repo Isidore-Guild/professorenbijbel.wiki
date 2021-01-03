@@ -67,3 +67,71 @@ find . -type f -name "*.xhtml" -exec perl -pi -e 's/Hoofdstuk ([A-Z]+).<\/p>/<ti
 find . -type f -name "*.xhtml" -exec perl -p00i -e 's/<div class="plat">\n<div class="z">\n<div class="witregel"><\/div>\n<img src="images\/_[a-z0-9]+\.gif" alt="illustratie" class="fotolinks"\/>\n<div class="witregel"><\/div><\/div><\/div>//g' {} +
 ```
 Then I rename the first 9 files so they start with 0, and merge them using `cat * > merged-file`
+
+
+I clean out the notes xhtml file until I simply have divs like this:
+```XML
+<div id="n002">Vertaling: Aan het bij C.N. Teulings te '<hi type="italic">s-Hertogenbosch</hi> gedrukte werk: BIBLIA SACRA VETERIS TESTAMENTI, dat is: DE HEILIGE BOEKEN VAN HET OUDE VERBOND, Vulgaat en Nederlandsche Vertaling met Aanteekeningen, verleenen Wij onze goedkeuring.</div>
+```
+within a root element. I remove all newlines so the Java code doesn't count empty elements.
+
+```java
+package com.company;
+
+import org.w3c.dom.*;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.transform.Result;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+import java.io.File;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        File bible = new File("1pentateuch.xml");
+        File comment = new File("1pentateuch_notes.xml");
+        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+        DocumentBuilder db = dbf.newDocumentBuilder();
+        Document bibleDoc = db.parse(bible);
+        Document commentDoc = db.parse(comment);
+
+        NodeList aList = bibleDoc.getElementsByTagName("a");
+        NodeList divList = commentDoc.getElementsByTagName("div");
+
+        //n004 -> 2
+
+                //System.out.println(commentDoc.getFirstChild().getChildNodes().item(2).getTextContent());
+
+        for (int temp1 = 0; temp1 < aList.getLength(); temp1++)
+        {
+            Node node = aList.item(temp1);
+
+            if(node.getNodeType() == Node.ELEMENT_NODE)
+            {
+
+                String id = node.getAttributes().getNamedItem("id").getTextContent().toString();
+                String value = node.getTextContent().toString();
+                Integer number = Integer.parseInt(value);
+
+                String text = commentDoc.getFirstChild().getChildNodes().item(number-1).getTextContent();
+
+                //aList
+                String footnote = "<note n=\"" + value + "\">" + text + "</note>";
+                node.setTextContent(footnote);
+
+                System.out.println(node);
+                System.out.println(node.getTextContent());
+
+            }
+        }
+        Transformer transformer = TransformerFactory.newInstance().newTransformer();
+        Result output = new StreamResult(new File("output.xml"));
+        DOMSource input = new DOMSource(bibleDoc);
+
+        transformer.transform(input, output);
+    }
+}
+```
