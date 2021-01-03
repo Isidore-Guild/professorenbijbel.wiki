@@ -53,3 +53,10 @@ awk '{gsub(/BESTANDSNAAM/,FILENAME)} 1' "$file" > "${file}.$$" &&
     mv "${file}.$$" "$file"
 done
 ```
+then again one per one
+```
+find . -type f -name "*.xhtml" -exec sed -i'' -e 's/.xhtml//g' {} +
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/\(.\/[A-z]+\///g' {} +
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/([0-9]+)\)\./.\1/g' {} +
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/<chapter osisID="[A-z]+\/([A-z]+)([0-9])>/<chapter osisID="\1.\2">/g' {} +
+```
