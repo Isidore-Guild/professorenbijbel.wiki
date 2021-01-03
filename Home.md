@@ -60,4 +60,9 @@ find . -type f -name "*.xhtml" -exec perl -pi -e 's/\(.\/[A-z]+\///g' {} +
 find . -type f -name "*.xhtml" -exec perl -pi -e 's/([0-9]+)\)\./.\1/g' {} +
 find . -type f -name "*.xhtml" -exec perl -pi -e 's/<chapter osisID="[A-z]+\/([A-z]+)([0-9]+)>/<chapter osisID="\1.\2">/g' {} +
 find . -type f -name "*.xhtml" -exec perl -p00i -e 's/\n. //g' {} +
+
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/<div class="onderkop" id="toc-anchor[0-9]+"><span class="cursief">/<p>/g' {} +
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/<\/span><\/div>/<\/p>/g' {} +
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/Hoofdstuk ([A-Z]+).<\/p>/<title>Hoofdstuk \1.<\/title>/g' {} +          
+find . -type f -name "*.xhtml" -exec perl -p00i -e 's/<div class="plat">\n<div class="z">\n<div class="witregel"><\/div>\n<img src="images\/_[a-z0-9]+\.gif" alt="illustratie" class="fotolinks"\/>\n<div class="witregel"><\/div><\/div><\/div>//g' {} +
 ```
