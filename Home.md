@@ -36,5 +36,6 @@ find . -type f -name "*.xhtml" -exec perl -pi -e 's/<tr valign="top"><td colspan
 find . -type f -name "*.xhtml" -exec perl -pi -e 's/<verse /\n<verse /g' {} +
 find . -type f -name "*.xhtml" -exec perl -p00i -e 's/<\/verse> \n<td colspan="1">/ /g' {} +
 find . -type f -name "*.xhtml" -exec perl -pi -e 's/<td colspan="1">/<verse osisID="(BESTANDSNAAM).1.">/g' {} +
-find . -type f -name "*.xhtml" -exec perl -pi -e 's/<verse osisID="\(BESTANDSNAAM\).[0-9]+.">([A-z, .:0-9?!;-]|(<span class="[a-z]+">|<\/span>))+<\/td>//g' {} +
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/<verse osisID="\(BESTANDSNAAM\).[0-9]+.">([A-z, .:0-9?!;()-]|(<span class="[a-z]+">|<\/span>))+<\/td>//g' {} +
+find . -type f -name "*.xhtml" -exec perl -p00i -e 's/Hoofdstuk ([A-Z]+).<\/span><\/div>\n<div class="onderkop" id="toc-anchor[0-9]+"><span class="cursief">([A-z0-9 .,()óäéèöüë-]+)<\/span><\/div>/<title>Hoofdstuk \1.<\/title><p>\2<\/p>/g' {} +
 ```
