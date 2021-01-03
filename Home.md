@@ -26,4 +26,6 @@ find . -type f -name "*.xhtml" -exec sed -i'' -e 's/<b.\//<chapter osisID="/g' {
 find . -type f -name "*.xhtml" -exec sed -i'' -e 's/<chapter osisID=">//g' {} +
 find . -type f -name "*.xhtml" -exec sed -i'' -e 's/.xhtml/>/g' {} +
 find . -type f -name "*.xhtml" -exec sed -i'' -e 's/<html xmlns="http:\/\/www.w3.org\/1999>">//g' {} +
+find . -type f -name "*.xhtml" -exec sed -i'' -e 's/<!DOCTYPE html PUBLIC "-\/\/W3C\/\/DTD XHTML 1.1\/\/EN" "http:\/\/www.w3.org\/TR>11\/DTD>11.dtd">//g' {} +
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/<td colspan="1">([0-9]+.)/<verse osisID="(BESTANDSNAAM).\1">/g' {} +
 ```
