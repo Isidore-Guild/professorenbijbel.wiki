@@ -65,6 +65,7 @@ find . -type f -name "*.xhtml" -exec perl -pi -e 's/<div class="onderkop" id="to
 find . -type f -name "*.xhtml" -exec perl -pi -e 's/<\/span><\/div>/<\/p>/g' {} +
 find . -type f -name "*.xhtml" -exec perl -pi -e 's/Hoofdstuk ([A-Z]+).<\/p>/<title>Hoofdstuk \1.<\/title>/g' {} +          
 find . -type f -name "*.xhtml" -exec perl -p00i -e 's/<div class="plat">\n<div class="z">\n<div class="witregel"><\/div>\n<img src="images\/_[a-z0-9]+\.gif" alt="illustratie" class="fotolinks"\/>\n<div class="witregel"><\/div><\/div><\/div>//g' {} +
+find . -type f -name "*.xhtml" -exec sed -i'' -e 's/<\/verse><tr valign="top">/<\/verse>/g' {} +
 ```
 Then I rename the first 9 files so they start with 0, and merge them using `cat * > merged-file`
 
