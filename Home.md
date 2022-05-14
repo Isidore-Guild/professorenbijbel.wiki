@@ -69,6 +69,23 @@ find . -type f -name "*.xhtml" -exec sed -i'' -e 's/<\/verse><tr valign="top">/<
 ```
 Then I rename the first 9 files so they start with 0, and merge them using `cat * > merged-file`
 
+----
+During volume 2, I had to use these to clean things up:
+```
+#Single digit:
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/"(RUTH).([0-9])([0-9]+)."/"\1.\2.\3"/g' {} +
+
+#Double digit
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/"(JUDGES).([0-9][0-9])([0-9]+)."/"\1.\2.\3"/g' {} +
+
+#Chapter title
+find . -type f -name "*.xhtml" -exec perl -pi -e 's/<chapter osisID="([0-9A-Z]+)([0-9])\.([0-9])">/<chapter osisID="\1.\2\3">/g' {} +
+
+#XML
+find . -type f -name "*" -exec sed -i'' -e 's/<?xml version="1.0" encoding="utf-8"?>//g' {} +
+```
+----
+
 
 I clean out the notes xhtml file until I simply have divs like this:
 ```XML
