@@ -91,7 +91,16 @@ I clean out the notes xhtml file until I simply have divs like this:
 ```XML
 <div id="n002">Vertaling: Aan het bij C.N. Teulings te '<hi type="italic">s-Hertogenbosch</hi> gedrukte werk: BIBLIA SACRA VETERIS TESTAMENTI, dat is: DE HEILIGE BOEKEN VAN HET OUDE VERBOND, Vulgaat en Nederlandsche Vertaling met Aanteekeningen, verleenen Wij onze goedkeuring.</div>
 ```
-within a root element. I remove all newlines so the Java code doesn't count empty elements.
+within a root element. 
+
+This usually requires a regex like:
+```
+<div class="voetnoten"><a class="footnote-link zz_voetnootcijfer" href="_[a-z0-9_-]+\.xhtml#n[0-9]+T" id="n([0-9]+)">[0-9]+<\/a>
+
+<div id="n\1">
+```
+
+I remove all newlines so the Java code doesn't count empty elements.
 
 ```java
 package com.company;
